@@ -9,13 +9,9 @@ the same commit.
 | Repo | Prefix | Owner | Status | Domain | Notes |
 |---|---|---|---|---|---|
 | `hub-chassis` | hub- | all | active | infra | **Chassis spec v2.2.0** — the shared project-memory protocol. Read `AGENTS.md` there before touching any project. |
-| `hub-conventions` | hub- | all | active | infra | GitHub rules every agent reads first. `SEED.md` here is the ~45-line version for standing instructions. |
-| `hub-ledger` | hub- | all | active | infra | **The account's black box.** `agents/<name>.yaml` = claim (who is in there now). `events/<date>/<agent>.log` = record (what was modified). Agents only. |
+| `hub-conventions` | hub- | all | active | infra | GitHub rules every agent reads first. `SEED.md` here is the ~50-line version for standing instructions. |
+| `hub-ledger` | hub- | all | active | infra | **The account's black box.** `agents/<name>.yaml` = claim (who is in there now). `events/<date>/<agent>.log` = record (what was modified). Agents only clock in; human commits are logged as observations. Created as `hub-work`, renamed 2026-12-15. |
 | `hub-registry` | hub- | all | active | infra | this file |
-
-> `hub-ledger` was created as `hub-work`. The remote rename is pending — see
-> `hub-ledger/chassis/strata/state.yaml` node `state:name-lag`. GitHub keeps
-> redirects, so the old address still resolves.
 
 ## Reserved prefixes
 
@@ -47,3 +43,6 @@ For live occupancy — who holds which repo at this moment — see
    other hub repos in the same push, and log it in `hub-ledger/events/` with the
    `!` prefix. A stale reference is worse than a broken link, because a broken
    link fails loudly and a stale one reads as fact.
+7. After a rename, the old name is a **dead name**, not a fallback. Remove
+   fallback lines that were written to cover the rename gap; leaving them teaches
+   every agent a name that no longer resolves. Swept 2026-12-15 in `SEED.md`.
